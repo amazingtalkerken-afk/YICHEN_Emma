@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irene's English Class Reviews</title>
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --card: #ffffff;
+      --primary: #be5a79;
+      --primary-light: #fceef3;
+      --text: #2d2629;
+      --muted: #6e6267;
+      --border: #eddde3;
+      --shadow: 0 6px 20px rgba(190, 90, 121, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: var(--card);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .sort-btn {
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sort-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .lesson-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem 1.35rem;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-info {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .lesson-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .lesson-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .lesson-file {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .arrow {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .status {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">✨ Travel & Daily Conversation</div>
+      <h1>Irene's English Class Notes</h1>
+      <p>Click any lesson below to review vocabulary, sentences, and practice quizzes.</p>
+    </header>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search lessons (e.g. 14, homework, 9)..."
+      />
+      <button id="sortBtn" class="sort-btn">Sort: Newest First</button>
+    </div>
+
+    <div id="lessonList" class="lesson-list">
+      <div class="status">Loading Irene's review pages...</div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER = "amazingtalkerken-afk";
+    const REPO = "Irene";
+    const BRANCH = "main";
+
+    const lessonListEl = document.getElementById("lessonList");
+    const searchInputEl = document.getElementById("searchInput");
+    const sortBtnEl = document.getElementById("sortBtn");
+
+    let allLessons = [];
+    let newestFirst = true;
+
+    function formatTitle(filename) {
+      return filename
+        .replace(/\.html$/i, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, (char) => char.toUpperCase());
+    }
+
+    // Extract the highest number in the filename so Class 14 sorts above Class 9 & 10
+    function extractLessonNumber(filename) {
+      const matches = filename.match(/\d+/g);
+      if (!matches) return -1;
+      return Math.max(...matches.map(Number));
+    }
+
+    function renderLessons() {
+      const query = searchInputEl.value.trim().toLowerCase();
+
+      const filtered = allLessons
+        .filter(
+          (lesson) =>
+            lesson.title.toLowerCase().includes(query) ||
+            lesson.filename.toLowerCase().includes(query)
+        )
+        .sort((a, b) => {
+          if (a.number !== b.number) {
+            return newestFirst ? b.number - a.number : a.number - b.number;
+          }
+          return newestFirst
+            ? b.title.localeCompare(a.title)
+            : a.title.localeCompare(b.title);
+        });
+
+      if (filtered.length === 0) {
+        lessonListEl.innerHTML = `<div class="status">No matching review pages found.</div>`;
+        return;
+      }
+
+      lessonListEl.innerHTML = filtered
+        .map(
+          (lesson) => `
+          <a class="lesson-card" href="./${encodeURIComponent(lesson.filename)}">
+            <div class="lesson-info">
+              <div class="lesson-icon">💅</div>
+              <div>
+                <div class="lesson-title">${lesson.title}</div>
+                <div class="lesson-file">${lesson.filename}</div>
+              </div>
+            </div>
+            <div class="arrow">Open →</div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    async function loadLessons() {
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}`,
+          { headers: { Accept: "application/vnd.github.v3+json" } }
+        );
+
+        if (!response.ok) {
+          throw new Error(`GitHub API error: ${response.status}`);
+        }
+
+        const files = await response.json();
+
+        allLessons = files
+          .filter(
+            (item) =>
+              item.type === "file" &&
+              item.name.toLowerCase().endsWith(".html") &&
+              item.name.toLowerCase() !== "index.html"
+          )
+          .map((item) => ({
+            filename: item.name,
+            title: formatTitle(item.name),
+            number: extractLessonNumber(item.name),
+          }));
+
+        renderLessons();
+      } catch (error) {
+        console.error(error);
+        lessonListEl.innerHTML = `
+          <div class="status">
+            Could not load the lesson list right now.<br />
+            <a href="https://github.com/${OWNER}/${REPO}" target="_blank">View files directly on GitHub</a>
+          </div>
+        `;
+      }
+    }
+
+    searchInputEl.addEventListener("input", renderLessons);
+
+    sortBtnEl.addEventListener("click", () => {
+      newestFirst = !newestFirst;
+      sortBtnEl.textContent = newestFirst ? "Sort: Newest First" : "Sort: Oldest First";
+      renderLessons();
+    });
+
+    loadLessons();
+  </script>
+</body>
+</html>
