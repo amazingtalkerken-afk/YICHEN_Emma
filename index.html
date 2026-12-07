@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YICHEN (Emma)'s English Class Reviews</title>
+  <title>English Class Reviews</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f6f8fb;
       --card: #ffffff;
-      --primary: #3b5bdb;
-      --primary-light: #edf2ff;
-      --text: #1e2433;
-      --muted: #5c667d;
-      --border: #dce3f2;
-      --shadow: 0 6px 20px rgba(59, 91, 219, 0.08);
+      --primary: #2b6cb0;
+      --primary-light: #ebf4ff;
+      --text: #1a202c;
+      --muted: #5a6578;
+      --border: #dce3ee;
+      --shadow: 0 6px 20px rgba(43, 108, 176, 0.08);
     }
 
     * {
@@ -182,9 +182,9 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">🎬 Film Production & Overall English Practice</div>
-      <h1>YICHEN (Emma)'s English Class Notes</h1>
-      <p>Click any lesson below to review pronunciation, vocabulary, sentence structure, and practice quizzes.</p>
+      <div class="badge">📚 1-on-1 English Class Portal</div>
+      <h1 id="pageHeading">English Class Notes</h1>
+      <p>Click any lesson below to review vocabulary, pronunciation, sentences, and practice quizzes.</p>
     </header>
 
     <div class="controls">
@@ -192,20 +192,31 @@
         type="text"
         id="searchInput"
         class="search-box"
-        placeholder="Search lessons (e.g. 18, grammar, review)..."
+        placeholder="Search lessons (e.g. 14, review, grammar)..."
       />
       <button id="sortBtn" class="sort-btn">Sort: Newest First</button>
     </div>
 
     <div id="lessonList" class="lesson-list">
-      <div class="status">Loading Emma's review pages...</div>
+      <div class="status">Loading class review pages...</div>
     </div>
   </div>
 
   <script>
-    const OWNER = "amazingtalkerken-afk";
-    const REPO = "YICHEN_Emma";
+    // Automatically detect GitHub username and repo name from the GitHub Pages URL
+    const hostParts = window.location.hostname.split(".");
+    const OWNER = hostParts.length > 2 ? hostParts[0] : "amazingtalkerken-afk";
+    const pathParts = window.location.pathname.split("/").filter(Boolean);
+    const REPO = pathParts[0] || "";
     const BRANCH = "main";
+
+    // Automatically format the repo name as the student's display name
+    const studentName = REPO
+      ? decodeURIComponent(REPO).replace(/[-_]+/g, " ")
+      : "Student";
+
+    document.title = `${studentName}'s English Class Reviews`;
+    document.getElementById("pageHeading").textContent = `${studentName}'s English Class Notes`;
 
     const lessonListEl = document.getElementById("lessonList");
     const searchInputEl = document.getElementById("searchInput");
@@ -255,7 +266,7 @@
           (lesson) => `
           <a class="lesson-card" href="./${encodeURIComponent(lesson.filename)}">
             <div class="lesson-info">
-              <div class="lesson-icon">🎬</div>
+              <div class="lesson-icon">📖</div>
               <div>
                 <div class="lesson-title">${lesson.title}</div>
                 <div class="lesson-file">${lesson.filename}</div>
@@ -269,6 +280,11 @@
     }
 
     async function loadLessons() {
+      if (!REPO) {
+        lessonListEl.innerHTML = `<div class="status">Open this page via GitHub Pages to view lessons automatically.</div>`;
+        return;
+      }
+
       try {
         const response = await fetch(
           `https://api.github.com/repos/${OWNER}/${REPO}/contents/?ref=${BRANCH}`,
