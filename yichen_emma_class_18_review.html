@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YICHEN (Emma) — 18th Class Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            serif: ['Playfair Display', 'Noto Sans TC', 'serif'],
+          },
+          colors: {
+            studioBg: '#FAF8F5',
+            studioCard: '#FFFFFF',
+            cinemaNavy: '#182232',
+            cinemaSlate: '#263449',
+            cinemaGold: {
+              50: '#FDF9EE',
+              100: '#F9EED2',
+              200: '#F2DC9F',
+              500: '#C8962E',
+              600: '#A8791D',
+              700: '#855D13',
+            },
+            cinemaCrimson: {
+              50: '#FDF4F5',
+              100: '#FAE4E7',
+              500: '#B83B4B',
+              600: '#992B39',
+              700: '#7B202C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E2530;
+    }
+
+    /* Study Mode: Blur Chinese translations until hovered or tapped */
+    body.hide-chinese .zh-text {
+      filter: blur(6px);
+      opacity: 0.35;
+      user-select: none;
+      transition: all 0.25s ease;
+    }
+
+    body.hide-chinese .zh-text:hover,
+    body.hide-chinese .zh-text:active {
+      filter: blur(0);
+      opacity: 1;
+    }
+
+    .zh-text {
+      transition: all 0.25s ease;
+    }
+
+    /* Speaking pulse ring animation */
+    @keyframes speakPulse {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(184, 59, 75, 0.5); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(184, 59, 75, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(184, 59, 75, 0); }
+    }
+
+    .speaking-btn {
+      animation: speakPulse 1.15s infinite;
+      background-color: #B83B4B !important;
+      color: #FFFFFF !important;
+      border-color: #B83B4B !important;
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .shadow-sm, .shadow-md {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+      }
+      body.hide-chinese .zh-text {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen pb-16">
+
+  <!-- Audio / Status Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-cinemaNavy text-white px-4 py-2.5 rounded-2xl shadow-xl text-sm font-medium border border-white/10">
+    <span id="toast-icon">🔊</span>
+    <span id="toast-message">Playing pronunciation...</span>
+  </div>
+
+  <!-- Top Cinema Accent Bar -->
+  <div class="h-2 bg-gradient-to-r from-cinemaNavy via-cinemaCrimson-500 to-cinemaGold-500"></div>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+
+    <!-- 1. HEADER & STUDENT PROFILE CARD -->
+    <header class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 mb-6 relative overflow-hidden">
+      <!-- Subtle decorative cinema reel circles -->
+      <div class="absolute -top-20 -right-20 w-56 h-56 bg-cinemaGold-50 rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-16 w-48 h-48 bg-cinemaCrimson-50 rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-cinemaNavy text-white text-xs font-semibold tracking-wide uppercase">
+            <span>🎬 12/07 • 11:30</span>
+            <span class="text-cinemaGold-200">•</span>
+            <span class="text-cinemaGold-200">18th Class Review</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cinemaNavy tracking-tight">
+            YICHEN (Emma) — 18th Class Review
+          </h1>
+
+          <!-- Student Profile Badges -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Profile:</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cinemaGold-50 text-cinemaGold-700 border border-cinemaGold-200 text-xs sm:text-sm font-medium">
+              🎥 Junior Film Producer
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cinemaCrimson-50 text-cinemaCrimson-700 border border-cinemaCrimson-100 text-xs sm:text-sm font-medium">
+              📖 Story Development Producer
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-cinemaNavy border border-slate-200 text-xs sm:text-sm font-medium">
+              🇰🇷 Working with Korean Team
+            </span>
+          </div>
+
+          <!-- Learning Goal & Focus Area -->
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 pt-1">
+            <span class="font-bold text-cinemaNavy">🎯 Goal:</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 font-medium border border-emerald-200/70">
+              Overall English Practice
+            </span>
+            <span class="font-bold text-cinemaNavy ml-1">🧩 Focus Area:</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-900 font-medium border border-amber-200/70">
+              Sentence Structure & Fluency
+            </span>
+          </div>
+        </div>
+
+        <!-- Lesson Reference Card -->
+        <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 sm:p-5 lg:max-w-xs w-full flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-cinemaCrimson-600 mb-1">
+              📺 Engoo Lesson Topic
+            </div>
+            <p class="font-semibold text-cinemaNavy text-sm sm:text-base leading-snug">
+              "Now You're Talking! What Streaming Services Do You Use?"
+            </p>
+          </div>
+          <a
+            href="https://engoo.com/app/lessons/conversation-now-youre-talking-what-streaming-services-do-you-use/cqq4Vu-8Ee6EroupIl-eUg?category_id=4g-usmSuEeirTddASFJXxg&course_id=SR_gAnfdRE6FopypRHUWIg"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-cinemaNavy hover:bg-cinemaSlate active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition"
+          >
+            <span>Open Engoo Lesson</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. INTERACTIVE STUDY BAR -->
+    <section class="no-print sticky top-3 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200/90 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Review Sections">
+          <button
+            onclick="filterSection('all')"
+            data-tab="all"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-cinemaNavy text-white"
+          >
+            All Sections
+          </button>
+          <button
+            onclick="filterSection('pronunciation')"
+            data-tab="pronunciation"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            🗣️ Pronunciation
+          </button>
+          <button
+            onclick="filterSection('vocabulary')"
+            data-tab="vocabulary"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            🎬 Vocabulary
+          </button>
+          <button
+            onclick="filterSection('grammar')"
+            data-tab="grammar"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            🧩 Grammar & Structure
+          </button>
+          <button
+            onclick="filterSection('sentences')"
+            data-tab="sentences"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            💬 Class Sentences
+          </button>
+          <button
+            onclick="filterSection('quiz')"
+            data-tab="quiz"
+            class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200"
+          >
+            ✍️ Practice Quiz
+          </button>
+        </div>
+
+        <!-- Study Action Buttons -->
+        <div class="flex items-center gap-2 self-start lg:self-auto">
+          <button
+            id="toggle-zh-btn"
+            onclick="toggleChinese()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cinemaGold-100 hover:bg-cinemaGold-200 text-cinemaGold-700 text-xs sm:text-sm font-semibold transition border border-cinemaGold-200"
+          >
+            <span id="toggle-zh-icon">🙈</span>
+            <span id="toggle-zh-label">Hide Chinese</span>
+          </button>
+
+          <button
+            onclick="window.print()"
+            title="Print or Save as PDF"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition"
+          >
+            <span>🖨️</span>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT SECTIONS -->
+    <div class="space-y-8">
+
+      <!-- 3. PRONUNCIATION LAB -->
+      <section data-category="pronunciation" class="review-section bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinemaCrimson-600">Sound & Stress Coaching</span>
+            <h2 class="font-serif text-2xl font-bold text-cinemaNavy mt-0.5">
+              🗣️ Pronunciation Lab
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Tap <span class="font-semibold text-cinemaCrimson-600">🔊 Listen</span> and shadow the stressed syllables!
+          </p>
+        </div>
+
+        <div id="pronunciation-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- 4. CATEGORIZED VOCABULARY CARDS -->
+      <section data-category="vocabulary" class="review-section bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-600">Key Words & Industry Terms</span>
+            <h2 class="font-serif text-2xl font-bold text-cinemaNavy mt-0.5">
+              🎬 Vocabulary & Producer Terminology
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cinemaGold-50 text-cinemaGold-700 text-xs font-semibold border border-cinemaGold-200">
+            3 Thematic Categories
+          </span>
+        </div>
+
+        <!-- Category A: Travel, Culture & Entertainment -->
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">A</span>
+            <h3 class="font-bold text-cinemaNavy text-lg">
+              Travel, Culture & Entertainment <span class="zh-text text-sm font-medium text-slate-500">(旅遊、文化與娛樂)</span>
+            </h3>
+          </div>
+          <div id="vocab-cat-a" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Category B: "Binge-" Habits -->
+        <div class="mb-8">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-cinemaCrimson-100 text-cinemaCrimson-700 flex items-center justify-center text-sm font-bold">B</span>
+            <h3 class="font-bold text-cinemaNavy text-lg">
+              "Binge-" Habits <span class="zh-text text-sm font-medium text-slate-500">(一口氣瘋狂做某事)</span>
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4 ml-9">
+            <strong>Binge</strong> means doing something a lot in a short period of time without stopping.
+          </p>
+          <div id="vocab-cat-b" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Category C: Film & Story Development Critique -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-cinemaGold-100 text-cinemaGold-700 flex items-center justify-center text-sm font-bold">C</span>
+            <h3 class="font-bold text-cinemaNavy text-lg">
+              Film & Story Development Critique <span class="zh-text text-sm font-medium text-slate-500">(影視製作與劇本分析)</span>
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4 ml-9">
+            Essential vocabulary for discussing scripts, edits, and show quality with your Korean production team:
+          </p>
+          <div id="vocab-cat-c" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- 5. GRAMMAR & SENTENCE STRUCTURE CLINIC -->
+      <section data-category="grammar" class="review-section bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="mb-6 pb-4 border-b border-slate-100">
+          <span class="text-xs font-bold uppercase tracking-wider text-cinemaCrimson-600">Targeted Structure Clinic</span>
+          <h2 class="font-serif text-2xl font-bold text-cinemaNavy mt-0.5">
+            🧩 Grammar & Sentence Structure Clinic
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Practical sentence patterns for sharing travel plans, stories, and personal experiences smoothly.
+          </p>
+        </div>
+
+        <!-- Top 3 Core Grammar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <!-- Card 1: Irregular Past Tense -->
+          <div class="bg-studioBg rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-cinemaNavy text-white text-xs font-bold mb-3">
+                1. Irregular Past Tense
+              </span>
+              <h3 class="font-bold text-cinemaNavy text-lg mb-2">
+                drive → drove
+              </h3>
+              <p class="text-sm text-slate-600 mb-3">
+                Use <strong>drove</strong> when telling stories about past trips.
+              </p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-sm font-semibold text-cinemaNavy">
+                  "My mom <strong>drove</strong> me from Kaohsiung to Hengchun."
+                </p>
+                <button onclick="speakText('My mom drove me from Kaohsiung to Hengchun.', this)" class="no-print shrink-0 px-2 py-1 rounded-lg bg-slate-100 hover:bg-cinemaCrimson-500 hover:text-white text-xs font-bold transition">🔊</button>
+              </div>
+              <p class="zh-text text-xs text-slate-500">我媽媽開車載我從高雄去恆春。</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Future Travel Plans -->
+          <div class="bg-studioBg rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-cinemaGold-500 text-white text-xs font-bold mb-3">
+                2. Future Travel Plans
+              </span>
+              <h3 class="font-bold text-cinemaNavy text-lg mb-2">
+                plan to + V / be going to + Place
+              </h3>
+              <p class="text-sm text-slate-600 mb-3">
+                Three natural ways to talk about your upcoming Thailand trip:
+              </p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-cinemaNavy">• "I <strong>plan to go</strong> to Thailand next week."</span>
+                  <button onclick="speakText('I plan to go to Thailand next week.', this)" class="no-print shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-cinemaGold-500 hover:text-white text-xs font-bold">🔊</button>
+                </div>
+                <p class="zh-text text-xs text-slate-500">我打算下週去泰國。</p>
+              </div>
+              <hr class="border-slate-100" />
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-cinemaNavy">• "I’m going to Thailand next week <strong>for a vacation</strong>."</span>
+                  <button onclick="speakText('I am going to Thailand next week for a vacation.', this)" class="no-print shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-cinemaGold-500 hover:text-white text-xs font-bold">🔊</button>
+                </div>
+              </div>
+              <hr class="border-slate-100" />
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-cinemaNavy">• "I’m going to Thailand <strong>for 5 days</strong> next week."</span>
+                  <button onclick="speakText('I am going to Thailand for 5 days next week.', this)" class="no-print shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-cinemaGold-500 hover:text-white text-xs font-bold">🔊</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Looking forward to -->
+          <div class="bg-studioBg rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-cinemaCrimson-500 text-white text-xs font-bold mb-3">
+                3. Useful Expression
+              </span>
+              <h3 class="font-bold text-cinemaNavy text-lg mb-2">
+                Looking forward to + Noun / V-ing
+              </h3>
+              <p class="text-sm text-slate-600 mb-3">
+                Means <strong>"excited for"</strong> (期待…). Remember: here <strong>to</strong> is a preposition, so follow it with a <strong>noun</strong> or <strong>V-ing</strong>!
+              </p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-2 text-xs sm:text-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-cinemaNavy">"I’m looking forward to <strong>my trip</strong>."</span>
+                  <button onclick="speakText('I am looking forward to my trip.', this)" class="no-print shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-cinemaCrimson-500 hover:text-white text-xs font-bold">🔊</button>
+                </div>
+                <p class="zh-text text-xs text-slate-500">我很期待我的旅行。（+ 名詞）</p>
+              </div>
+              <hr class="border-slate-100" />
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-cinemaNavy">"I’m looking forward to <strong>getting</strong> a Thai massage!"</span>
+                  <button onclick="speakText('I am looking forward to getting a Thai massage!', this)" class="no-print shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-cinemaCrimson-500 hover:text-white text-xs font-bold">🔊</button>
+                </div>
+                <p class="zh-text text-xs text-slate-500">我很期待去做泰式按摩！（+ V-ing）</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentence Structure Upgrades (Before & After Polish) -->
+        <div class="bg-cinemaNavy text-white rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-xl">🛠️</span>
+            <div>
+              <h3 class="font-bold text-lg text-white">Sentence Structure Upgrades (句型微調升級)</h3>
+              <p class="text-xs text-slate-300">Small structural tweaks that make your English sound 100% natural:</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Upgrade 1 -->
+            <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-rose-300">Class Draft</span>
+                  <p class="text-sm text-slate-200 line-through decoration-rose-400/80">
+                    "This is my first going to a movie theater to watch a concert live."
+                  </p>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-300">✅ Natural Polish</span>
+                    <button onclick="speakText('This is my first time going to a movie theater to watch a concert live.', this)" class="no-print px-2.5 py-1 rounded-lg bg-white/15 hover:bg-cinemaGold-500 text-xs font-semibold">🔊 Listen</button>
+                  </div>
+                  <p class="text-sm font-semibold text-white">
+                    "This is my <span class="text-cinemaGold-200 underline decoration-wavy">first time</span> going to a movie theater to watch a concert live."
+                  </p>
+                </div>
+              </div>
+              <p class="zh-text text-xs text-slate-300 mt-2 pt-2 border-t border-white/10">
+                💡 結構重點：表達「這是我第一次做某事」，固定句型為 <strong>This is my first time + V-ing</strong>（別忘了加上 <em>time</em>）。
+              </p>
+            </div>
+
+            <!-- Upgrade 2 -->
+            <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-rose-300">Class Draft</span>
+                  <p class="text-sm text-slate-200 line-through decoration-rose-400/80">
+                    "I bought a ticket in the theater to watch the concert live."
+                  </p>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-300">✅ Natural Polish</span>
+                    <button onclick="speakText('I bought a ticket at the theater to watch the concert live.', this)" class="no-print px-2.5 py-1 rounded-lg bg-white/15 hover:bg-cinemaGold-500 text-xs font-semibold">🔊 Listen</button>
+                  </div>
+                  <p class="text-sm font-semibold text-white">
+                    "I bought a ticket <span class="text-cinemaGold-200 underline decoration-wavy">at the theater</span> to watch the concert live."
+                  </p>
+                </div>
+              </div>
+              <p class="zh-text text-xs text-slate-300 mt-2 pt-2 border-t border-white/10">
+                💡 介系詞重點：在戲院現場購票或看電影/演唱會，通常用 <strong>at the theater</strong>（強調地點事件）。
+              </p>
+            </div>
+
+            <!-- Upgrade 3 -->
+            <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-rose-300">Class Draft</span>
+                  <p class="text-sm text-slate-200 line-through decoration-rose-400/80">
+                    "Even in the rain, the place is very beautiful; I took many photos."
+                  </p>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-300">✅ Natural Polish</span>
+                    <button onclick="speakText('Even in the rain, the place was very beautiful; I took many photos.', this)" class="no-print px-2.5 py-1 rounded-lg bg-white/15 hover:bg-cinemaGold-500 text-xs font-semibold">🔊 Listen</button>
+                  </div>
+                  <p class="text-sm font-semibold text-white">
+                    "Even in the rain, the place <span class="text-cinemaGold-200 underline decoration-wavy">was</span> very beautiful; I took many photos."
+                  </p>
+                </div>
+              </div>
+              <p class="zh-text text-xs text-slate-300 mt-2 pt-2 border-t border-white/10">
+                💡 時態一致性：因為整段都在回憶過去的旅行（<em>went, arrived, took</em>），形容當時景點很美也要保持過去式 <strong>was</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CLASS SENTENCES & STORY RECAP -->
+      <section data-category="sentences" class="review-section bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-600">Storytelling & Fluency</span>
+            <h2 class="font-serif text-2xl font-bold text-cinemaNavy mt-0.5">
+              💬 Class Sentences & Story Recap
+            </h2>
+          </div>
+          <button
+            onclick="playAllSentences()"
+            class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cinemaNavy hover:bg-cinemaSlate text-white text-xs sm:text-sm font-semibold transition self-start sm:self-auto"
+          >
+            <span>▶️</span>
+            <span>Listen to Full Story</span>
+          </button>
+        </div>
+
+        <div id="sentences-list" class="space-y-4">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- 7. INTERACTIVE SELF-CHECK QUIZ -->
+      <section data-category="quiz" class="review-section bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinemaCrimson-600">Quick Review Challenge</span>
+            <h2 class="font-serif text-2xl font-bold text-cinemaNavy mt-0.5">
+              ✍️ Interactive Self-Check Quiz
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Test your grasp of sentence structure, film terminology, and word forms!
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <div class="px-4 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-sm font-bold text-cinemaNavy">
+              Score: <span id="quiz-score" class="text-cinemaCrimson-600">0</span> / <span id="quiz-total">6</span>
+            </div>
+            <button
+              onclick="resetQuiz()"
+              class="no-print px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition"
+            >
+              🔄 Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-5">
+          <!-- Populated via JS -->
+        </div>
+      </section>
+
+      <!-- 8. NEXT-CLASS SPEAKING PROMPTS (CLASS #19) -->
+      <section data-category="sentences" class="review-section bg-gradient-to-br from-cinemaNavy via-cinemaSlate to-[#121A26] text-white rounded-3xl p-6 sm:p-8 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-white/15">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-200">Warm-Up for Class #19</span>
+            <h2 class="font-serif text-2xl font-bold text-white mt-0.5">
+              🎥 Next-Class Speaking Prompts
+            </h2>
+          </div>
+          <span class="text-xs text-slate-300">Practice answering in 3–4 connected sentences!</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Prompt 1: Thailand 5-Day Trip -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-200">Prompt 1 • Travel Plans</span>
+                <button
+                  onclick="speakText('What are your plans for your 5-day trip to Thailand next week, and what are you looking forward to most?', this)"
+                  class="no-print text-xs px-2.5 py-1 rounded-lg bg-white/15 hover:bg-cinemaCrimson-500 text-white font-medium transition"
+                >
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="font-semibold text-base leading-relaxed text-white">
+                "What are your plans for your 5-day trip to Thailand next week, and what are you looking forward to most?"
+              </p>
+              <p class="zh-text text-xs text-slate-300 mt-2">
+                下週五天的泰國旅行妳有什麼計畫？最期待的是什麼？
+              </p>
+            </div>
+            <div class="text-xs text-cinemaGold-100 bg-black/25 rounded-xl p-2.5">
+              💡 Structure: <em>"I plan to..., and I'm really looking forward to + V-ing!"</em>
+            </div>
+          </div>
+
+          <!-- Prompt 2: Producer Critique -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-200">Prompt 2 • Film Critique</span>
+                <button
+                  onclick="speakText('Think of a recent series you watched. How would you rate its production value, writing, and character development?', this)"
+                  class="no-print text-xs px-2.5 py-1 rounded-lg bg-white/15 hover:bg-cinemaCrimson-500 text-white font-medium transition"
+                >
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="font-semibold text-base leading-relaxed text-white">
+                "Think of a recent series you watched. How would you rate its production value, writing, and character development?"
+              </p>
+              <p class="zh-text text-xs text-slate-300 mt-2">
+                想想最近看的一部影集，妳會如何評價它的製作水準、劇本與角色發展？
+              </p>
+            </div>
+            <div class="text-xs text-cinemaGold-100 bg-black/25 rounded-xl p-2.5">
+              💡 Try using: <em>high production value, plot holes,</em> or <em>natural dialogue</em>.
+            </div>
+          </div>
+
+          <!-- Prompt 3: Pitching to Korean Colleagues -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-cinemaGold-200">Prompt 3 • Workplace Pitch</span>
+                <button
+                  onclick="speakText('How would you briefly explain the main plot and main character of a story idea to your Korean colleagues?', this)"
+                  class="no-print text-xs px-2.5 py-1 rounded-lg bg-white/15 hover:bg-cinemaCrimson-500 text-white font-medium transition"
+                >
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="font-semibold text-base leading-relaxed text-white">
+                "How would you briefly explain the main plot and main character of a story idea to your Korean colleagues?"
+              </p>
+              <p class="zh-text text-xs text-slate-300 mt-2">
+                妳會如何向韓國合作團隊簡短介紹一個故事企劃的主線劇情與主角？
+              </p>
+            </div>
+            <div class="text-xs text-cinemaGold-100 bg-black/25 rounded-xl p-2.5">
+              💡 Starter: <em>"The main plot is about..., and the main character develops from..."</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-slate-400">
+      <p>Prepared for YICHEN (Emma) • 18th English Class (12/07 11:30) • Safe travels to Thailand! 🇹🇭✨</p>
+    </footer>
+  </main>
+
+  <script>
+    // ==========================================
+    // DATA DEFINITIONS
+    // ==========================================
+
+    const pronunciationData = [
+      {
+        word: "Twelve",
+        cue: "tw EL~ f",
+        zh: "十二",
+        tip: "Start with a crisp /tw/ lip rounding, stretch 'EL', and finish softly with the /v/ (or light f/v) vibration.",
+        sample: "My flight leaves at twelve."
+      },
+      {
+        word: "Raining",
+        cue: "rAY~~INing",
+        zh: "正在下雨",
+        tip: "Stretch the long /eɪ/ ('AY~~') vowel before gliding smoothly into '-ning'.",
+        sample: "Right when we arrived, it started raining."
+      },
+      {
+        word: "Recommendation",
+        cue: "rec com men DA~ shun",
+        zh: "推薦、建議",
+        tip: "5 syllables — put your strongest pitch and length on the 4th syllable: -DA-.",
+        sample: "Do you have any show recommendations?"
+      },
+      {
+        word: "Friend",
+        cue: "f如~ end",
+        zh: "朋友",
+        tip: "Blend 'fr-' smoothly without adding an extra vowel sound between f and r.",
+        sample: "I watched the concert with a friend."
+      },
+      {
+        word: "Theater",
+        cue: "thEEE tER",
+        zh: "電影院、劇院",
+        tip: "Place the tip of your tongue gently between your teeth for 'th-', followed by a long 'EEE'.",
+        sample: "I went to a movie theater."
+      },
+      {
+        word: "Movie",
+        cue: "VE, vEEEE, vEEEE, v以",
+        zh: "電影",
+        tip: "Touch your top teeth lightly to your bottom lip for a clear buzzing /v/ sound (not /w/ or /b/).",
+        sample: "This is my favorite movie."
+      }
+    ];
+
+    const vocabCategoryA = [
+      {
+        en: "Costume",
+        pos: "noun",
+        zh: "服裝、戲服",
+        note: "Used for both cultural/traditional outfits (e.g., Thai costumes) and film/TV costume design (戲服設計).",
+        example: "The historical drama had amazing costume design."
+      },
+      {
+        en: "Tradition (n.) / Traditional (adj.)",
+        pos: "noun / adjective",
+        zh: "傳統 (名詞) / 傳統的 (形容詞)",
+        note: "Use 'tradition' as a thing, and 'traditional' before a noun.",
+        example: "I want to wear traditional Thai clothing in Bangkok."
+      },
+      {
+        en: "Massage",
+        pos: "noun / verb",
+        zh: "按摩",
+        note: "Collocation: 'get a massage' or 'have a Thai massage'.",
+        example: "I plan to get a Thai massage every evening."
+      },
+      {
+        en: "L'Arc-en-Ciel",
+        pos: "proper noun",
+        zh: "日本彩虹樂團",
+        note: "Famous Japanese rock band; the name is French for 'The Rainbow'.",
+        example: "I watched L'Arc-en-Ciel's live concert at the theater!"
+      }
+    ];
+
+    const vocabCategoryB = [
+      {
+        en: "binge-watching",
+        icon: "📺",
+        zh: "追劇、一口氣看很多集",
+        example: "I spent the weekend binge-watching a Korean thriller."
+      },
+      {
+        en: "binge-eating",
+        icon: "🍜",
+        zh: "暴飲暴食、一口氣吃很多",
+        example: "I always end up binge-eating night market snacks on vacation."
+      },
+      {
+        en: "binge-shopping",
+        icon: "🛍️",
+        zh: "瘋狂購物、報復性血拼",
+        example: "She went binge-shopping at the Bangkok weekend market."
+      }
+    ];
+
+    const vocabCategoryC = [
+      {
+        en: "Production value (High vs. Low)",
+        pos: "noun phrase",
+        zh: "製作水準 / 質感（高製作水準 vs. 低成本粗糙）",
+        note: "Describes the visual, sound, lighting, location, and cinematography quality of a film or series.",
+        example: "Even with a modest budget, the film has high production value."
+      },
+      {
+        en: "Stiff acting",
+        pos: "noun phrase",
+        zh: "生硬、不自然的演技",
+        note: "Synonymous with 'unnatural acting' — when actors look rigid or awkward on camera.",
+        example: "The visuals were great, but the stiff acting took me out of the story."
+      },
+      {
+        en: "Poor writing",
+        pos: "noun phrase",
+        zh: "糟糕的劇本 / 寫作功力不足",
+        note: "Used when story pacing, logic, or character motivation feels weak.",
+        example: "Great actors cannot save a show with poor writing."
+      },
+      {
+        en: "No character development",
+        pos: "noun phrase",
+        zh: "缺乏角色成長 / 角色刻畫不足",
+        note: "When characters stay flat and never grow or change throughout the story arc.",
+        example: "In our script notes, we pointed out there is no character development in Act 2."
+      },
+      {
+        en: "Plot / Plot holes",
+        pos: "noun",
+        zh: "劇情主線 / 劇情漏洞（不合理之處）",
+        note: "'Plot' is the sequence of events; 'plot holes' are logic gaps or contradictions.",
+        example: "The mystery had an exciting plot, but too many plot holes at the end."
+      },
+      {
+        en: "Monologue vs. Dialogue / Bad dialogue",
+        pos: "noun",
+        zh: "獨白 vs. 對話 / 尷尬生硬的台詞",
+        note: "Monologue = one person speaking alone; Dialogue = conversation between two or more characters.",
+        example: "The opening monologue was powerful, though some scenes had bad dialogue."
+      }
+    ];
+
+    const classSentences = [
+      {
+        en: "My mom drove me from Kaohsiung to Hengchun, and I told her about the Treehouse place and asked if she wanted to go. She said yes.",
+        zh: "我媽媽開車載我從高雄去恆春，我跟她提到樹屋那個地方並問她想不想去，她說好。",
+        tip: "Great multi-clause storytelling using past tense verbs: drove, told, asked, wanted, said."
+      },
+      {
+        en: "We went to the treehouse cafe, and right when we arrived and ordered our drinks, it started raining.",
+        zh: "我們去了樹屋咖啡廳，就在我們剛抵達並點好飲料的那一刻，天開始下雨了。",
+        tip: "'right when...' = 就在…的那一刻（非常有畫面感的連接詞用法！）。"
+      },
+      {
+        en: "Even in the rain, the place was very beautiful; I took many photos.",
+        zh: "即使在下雨天，那個地方依然非常美；我拍了很多照片。",
+        tip: "Consistent past tense ('was' + 'took') keeps the whole travel story smooth."
+      },
+      {
+        en: "I bought a ticket at the theater to watch the concert live.",
+        zh: "我在電影院買了票，觀看這場演唱會的現場直播。",
+        tip: "Note: 'live' here is pronounced /laɪv/ (現場直播), rhyming with 'drive'!"
+      },
+      {
+        en: "This is my first time going to a movie theater to watch a concert live.",
+        zh: "這是我第一次去電影院看演唱會現場直播。",
+        tip: "Key pattern: 'This is my first time + V-ing' = 這是我第一次做某事。"
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        id: 1,
+        type: "Sentence Structure",
+        question: "Choose the most natural way to complete this sentence: \"This is my ________ going to a movie theater to watch a concert live.\"",
+        options: [
+          "first",
+          "first time",
+          "one time",
+          "firstly"
+        ],
+        correctIndex: 1,
+        explanation: "Use 'This is my first time + V-ing' (這是我第一次…) — always include the noun 'time'."
+      },
+      {
+        id: 2,
+        type: "Grammar Pattern",
+        question: "Complete the sentence: \"I’m really looking forward to ________ a traditional Thai massage next week.\"",
+        options: [
+          "get",
+          "got",
+          "getting",
+          "to get"
+        ],
+        correctIndex: 2,
+        explanation: "In 'look forward to', 'to' is a preposition, so it must be followed by a noun or V-ing ('getting')."
+      },
+      {
+        id: 3,
+        type: "Film & Script Terminology",
+        question: "In a screenplay, what do we call a long speech spoken by a single character alone?",
+        options: [
+          "A dialogue",
+          "A monologue",
+          "A plot hole",
+          "A binge-watch"
+        ],
+        correctIndex: 1,
+        explanation: "A 'monologue' (獨白) is spoken by one person, whereas 'dialogue' (對話) is a conversation between characters."
+      },
+      {
+        id: 4,
+        type: "Word Forms",
+        question: "Choose the right word: \"I want to try on ________ Thai clothing during my vacation.\"",
+        options: [
+          "tradition",
+          "traditionally",
+          "traditional",
+          "traditions"
+        ],
+        correctIndex: 2,
+        explanation: "Before the noun phrase 'Thai clothing', we need the adjective form: 'traditional' (傳統的)."
+      },
+      {
+        id: 5,
+        type: "Story Critique Vocabulary",
+        question: "If a thriller's ending contradicts what happened in Episode 1, the script has ________.",
+        options: [
+          "high production value",
+          "costume design",
+          "plot holes",
+          "binge-shopping"
+        ],
+        correctIndex: 2,
+        explanation: "'Plot holes' (劇情漏洞) are inconsistencies or logic gaps in a story."
+      },
+      {
+        id: 6,
+        type: "Past Tense Storytelling",
+        question: "Choose the correct verb forms: \"My mom ________ me to Hengchun, and even in the rain, the cafe ________ very beautiful.\"",
+        options: [
+          "drive / is",
+          "drove / was",
+          "drove / is",
+          "drived / were"
+        ],
+        correctIndex: 1,
+        explanation: "'Drive' is an irregular verb whose past tense is 'drove', and 'was' matches the past-tense story."
+      }
+    ];
+
+    // ==========================================
+    // TEXT-TO-SPEECH (WEB SPEECH API)
+    // ==========================================
+
+    let currentActiveBtn = null;
+    let toastTimeout = null;
+
+    function showToast(msg, icon = "🔊") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2400);
+    }
+
+    function speakText(text, btnElement = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech audio is not supported in this browser.", "⚠️");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      if (currentActiveBtn) {
+        currentActiveBtn.classList.remove("speaking-btn");
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.92;
+      utterance.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice =
+        voices.find(v => v.lang === "en-US" && (v.name.includes("Samantha") || v.name.includes("Google US English") || v.name.includes("Natural"))) ||
+        voices.find(v => v.lang.startsWith("en-US")) ||
+        voices.find(v => v.lang.startsWith("en"));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      if (btnElement) {
+        currentActiveBtn = btnElement;
+        btnElement.classList.add("speaking-btn");
+      }
+
+      utterance.onend = () => {
+        if (btnElement) btnElement.classList.remove("speaking-btn");
+        currentActiveBtn = null;
+      };
+
+      utterance.onerror = () => {
+        if (btnElement) btnElement.classList.remove("speaking-btn");
+        currentActiveBtn = null;
+      };
+
+      window.speechSynthesis.speak(utterance);
+      showToast(`Speaking: "${text.length > 38 ? text.slice(0, 38) + "..." : text}"`, "🔊");
+    }
+
+    function playAllSentences() {
+      const combined = classSentences.map(s => s.en).join(" ... ");
+      speakText(combined);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // ==========================================
+    // RENDER FUNCTIONS
+    // ==========================================
+
+    function renderPronunciation() {
+      const container = document.getElementById("pronunciation-grid");
+      container.innerHTML = pronunciationData.map(item => `
+        <div class="bg-studioBg hover:bg-cinemaCrimson-50/40 rounded-2xl p-4 sm:p-5 border border-slate-200/80 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="font-bold text-cinemaNavy text-xl">${item.word}</h3>
+                <span class="zh-text text-xs font-medium text-slate-500">${item.zh}</span>
+              </div>
+              <button
+                onclick="speakText('${item.word.replace(/'/g, "\\'")}', this)"
+                class="no-print shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-cinemaCrimson-500 hover:text-white text-cinemaNavy border border-slate-200 text-xs font-semibold shadow-2xs transition"
+              >
+                🔊 Listen
+              </button>
+            </div>
+
+            <!-- Phonetic Cue Pill -->
+            <div class="inline-block px-3 py-1 rounded-xl bg-cinemaGold-100 text-cinemaGold-700 font-mono text-xs sm:text-sm font-bold mb-2.5 border border-cinemaGold-200">
+              🎯 ${item.cue}
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              ${item.tip}
+            </p>
+          </div>
+
+          <div class="bg-white rounded-xl px-3 py-2 border border-slate-200/70 flex items-center justify-between gap-2">
+            <span class="text-xs italic text-slate-700">"${item.sample}"</span>
+            <button
+              onclick="speakText('${item.sample.replace(/'/g, "\\'")}', this)"
+              class="no-print text-xs text-cinemaCrimson-600 hover:text-cinemaCrimson-700 font-bold shrink-0"
+              title="Listen to sentence"
+            >
+              🔊
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderVocabCard(item, accentClass = "cinemaGold") {
+      return `
+        <div class="bg-studioBg hover:bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 flex flex-col justify-between transition shadow-2xs">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div>
+                <h4 class="font-bold text-cinemaNavy text-base sm:text-lg leading-snug">${item.en}</h4>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${item.pos}</span>
+              </div>
+              <button
+                onclick="speakText('${item.en.replace(/'/g, "\\'")}', this)"
+                class="no-print shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-cinemaNavy hover:text-white text-cinemaNavy border border-slate-200 text-xs font-semibold transition"
+              >
+                🔊 Listen
+              </button>
+            </div>
+            <p class="zh-text font-semibold text-cinemaCrimson-700 text-sm mb-2">${item.zh}</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${item.note}</p>
+          </div>
+          <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/80 flex items-center justify-between gap-2">
+            <span class="text-xs italic text-slate-700">"${item.example}"</span>
+            <button
+              onclick="speakText('${item.example.replace(/'/g, "\\'")}', this)"
+              class="no-print text-xs px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-cinemaGold-100 text-cinemaNavy font-bold shrink-0"
+              title="Listen to example"
+            >
+              🔊
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVocabulary() {
+      document.getElementById("vocab-cat-a").innerHTML = vocabCategoryA.map(item => renderVocabCard(item)).join("");
+
+      document.getElementById("vocab-cat-b").innerHTML = vocabCategoryB.map(item => `
+        <div class="bg-cinemaCrimson-50/50 hover:bg-cinemaCrimson-50 rounded-2xl p-4 border border-cinemaCrimson-100 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${item.icon}</span>
+                <h4 class="font-bold text-cinemaNavy text-base sm:text-lg">${item.en}</h4>
+              </div>
+              <button
+                onclick="speakText('${item.en}', this)"
+                class="no-print shrink-0 px-2.5 py-1 rounded-xl bg-white hover:bg-cinemaCrimson-500 hover:text-white text-cinemaNavy border border-slate-200 text-xs font-semibold transition"
+              >
+                🔊
+              </button>
+            </div>
+            <p class="zh-text font-semibold text-cinemaCrimson-700 text-sm mb-3">${item.zh}</p>
+          </div>
+          <div class="bg-white rounded-xl px-3 py-2 border border-slate-200/70 flex items-center justify-between gap-2">
+            <span class="text-xs italic text-slate-700">"${item.example}"</span>
+            <button
+              onclick="speakText('${item.example.replace(/'/g, "\\'")}', this)"
+              class="no-print text-xs text-cinemaCrimson-600 font-bold shrink-0"
+            >
+              🔊
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("vocab-cat-c").innerHTML = vocabCategoryC.map(item => renderVocabCard(item)).join("");
+    }
+
+    function renderSentences() {
+      const container = document.getElementById("sentences-list");
+      container.innerHTML = classSentences.map((s, idx) => `
+        <div class="bg-studioBg hover:bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start gap-2.5">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cinemaNavy text-white text-xs font-bold shrink-0 mt-0.5">
+                  ${idx + 1}
+                </span>
+                <p class="font-semibold text-cinemaNavy text-base sm:text-lg leading-snug">
+                  "${s.en}"
+                </p>
+              </div>
+              <p class="zh-text text-sm text-slate-600 pl-8 font-medium">
+                ${s.zh}
+              </p>
+              <p class="text-xs text-cinemaGold-700 pl-8">
+                💡 ${s.tip}
+              </p>
+            </div>
+            <button
+              onclick="speakText('${s.en.replace(/'/g, "\\'")}', this)"
+              class="no-print self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-cinemaCrimson-500 hover:text-white text-cinemaNavy border border-slate-200 text-xs sm:text-sm font-semibold shadow-2xs transition"
+            >
+              🔊 Listen
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==========================================
+    // INTERACTIVE QUIZ LOGIC
+    // ==========================================
+
+    let quizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      document.getElementById("quiz-total").textContent = quizQuestions.length;
+
+      container.innerHTML = quizQuestions.map((q, qIdx) => {
+        const selected = quizAnswers[q.id];
+        const isAnswered = selected !== undefined;
+
+        return `
+          <div class="bg-studioBg rounded-2xl p-5 border border-slate-200/80">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-cinemaCrimson-600">
+                Question ${qIdx + 1} • ${q.type}
+              </span>
+              ${isAnswered ? (
+                selected === q.correctIndex
+                  ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✅ Correct!</span>'
+                  : '<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">❌ Review Note</span>'
+              ) : ''}
+            </div>
+
+            <p class="font-bold text-cinemaNavy text-base mb-4">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, optIdx) => {
+                let btnStyle = "bg-white hover:bg-slate-50 border-slate-200 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.correctIndex) {
+                    btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold ring-1 ring-emerald-500";
+                  } else if (optIdx === selected && selected !== q.correctIndex) {
+                    btnStyle = "bg-rose-50 border-rose-400 text-rose-900 line-through opacity-85";
+                  } else {
+                    btnStyle = "bg-white/60 border-slate-200 text-slate-400";
+                  }
+                }
+
+                return `
+                  <button
+                    onclick="selectQuizAnswer(${q.id}, ${optIdx})"
+                    ${isAnswered ? "disabled" : ""}
+                    class="text-left px-4 py-3 rounded-xl border text-sm transition flex items-center justify-between gap-2 ${btnStyle}"
+                  >
+                    <span>${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+                    ${isAnswered && optIdx === q.correctIndex ? '<span>✅</span>' : ''}
+                    ${isAnswered && optIdx === selected && selected !== q.correctIndex ? '<span>❌</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${isAnswered ? `
+              <div class="mt-3.5 p-3 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-700">
+                <strong class="text-cinemaNavy">Explanation:</strong> ${q.explanation}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectQuizAnswer(questionId, optionIndex) {
+      if (quizAnswers[questionId] !== undefined) return;
+      quizAnswers[questionId] = optionIndex;
+
+      let score = 0;
+      quizQuestions.forEach(q => {
+        if (quizAnswers[q.id] === q.correctIndex) score++;
+      });
+      document.getElementById("quiz-score").textContent = score;
+
+      renderQuiz();
+
+      const qObj = quizQuestions.find(q => q.id === questionId);
+      if (qObj) {
+        speakText(qObj.options[qObj.correctIndex]);
+      }
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById("quiz-score").textContent = "0";
+      renderQuiz();
+      showToast("Quiz reset! Ready to try again.", "🔄");
+    }
+
+    // ==========================================
+    // STUDY CONTROLS (HIDE CHINESE & TAB FILTER)
+    // ==========================================
+
+    let chineseHidden = false;
+
+    function toggleChinese() {
+      chineseHidden = !chineseHidden;
+      document.body.classList.toggle("hide-chinese", chineseHidden);
+
+      const icon = document.getElementById("toggle-zh-icon");
+      const label = document.getElementById("toggle-zh-label");
+      const btn = document.getElementById("toggle-zh-btn");
+
+      if (chineseHidden) {
+        icon.textContent = "👁️";
+        label.textContent = "Show Chinese";
+        btn.classList.remove("bg-cinemaGold-100", "text-cinemaGold-700");
+        btn.classList.add("bg-cinemaNavy", "text-white");
+        showToast("Study Mode: Chinese hidden (hover or tap to peek!)", "🙈");
+      } else {
+        icon.textContent = "🙈";
+        label.textContent = "Hide Chinese";
+        btn.classList.add("bg-cinemaGold-100", "text-cinemaGold-700");
+        btn.classList.remove("bg-cinemaNavy", "text-white");
+        showToast("Chinese meanings visible", "👁️");
+      }
+    }
+
+    function filterSection(category) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.dataset.tab === category) {
+          btn.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+          btn.classList.add("bg-cinemaNavy", "text-white");
+        } else {
+          btn.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+          btn.classList.remove("bg-cinemaNavy", "text-white");
+        }
+      });
+
+      document.querySelectorAll(".review-section").forEach(section => {
+        if (category === "all" || section.dataset.category === category) {
+          section.classList.remove("hidden");
+        } else {
+          section.classList.add("hidden");
+        }
+      });
+    }
+
+    // ==========================================
+    // INITIALIZE ON LOAD
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPronunciation();
+      renderVocabulary();
+      renderSentences();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
