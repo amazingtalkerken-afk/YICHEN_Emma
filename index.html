@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Irene's English Class Reviews</title>
+  <title>YICHEN (Emma)'s English Class Reviews</title>
   <style>
     :root {
-      --bg: #fdf8f6;
+      --bg: #f5f7fb;
       --card: #ffffff;
-      --primary: #be5a79;
-      --primary-light: #fceef3;
-      --text: #2d2629;
-      --muted: #6e6267;
-      --border: #eddde3;
-      --shadow: 0 6px 20px rgba(190, 90, 121, 0.08);
+      --primary: #3b5bdb;
+      --primary-light: #edf2ff;
+      --text: #1e2433;
+      --muted: #5c667d;
+      --border: #dce3f2;
+      --shadow: 0 6px 20px rgba(59, 91, 219, 0.08);
     }
 
     * {
@@ -182,9 +182,9 @@
 <body>
   <div class="container">
     <header>
-      <div class="badge">✨ Travel & Daily Conversation</div>
-      <h1>Irene's English Class Notes</h1>
-      <p>Click any lesson below to review vocabulary, sentences, and practice quizzes.</p>
+      <div class="badge">🎬 Film Production & Overall English Practice</div>
+      <h1>YICHEN (Emma)'s English Class Notes</h1>
+      <p>Click any lesson below to review pronunciation, vocabulary, sentence structure, and practice quizzes.</p>
     </header>
 
     <div class="controls">
@@ -192,19 +192,19 @@
         type="text"
         id="searchInput"
         class="search-box"
-        placeholder="Search lessons (e.g. 14, homework, 9)..."
+        placeholder="Search lessons (e.g. 18, grammar, review)..."
       />
       <button id="sortBtn" class="sort-btn">Sort: Newest First</button>
     </div>
 
     <div id="lessonList" class="lesson-list">
-      <div class="status">Loading Irene's review pages...</div>
+      <div class="status">Loading Emma's review pages...</div>
     </div>
   </div>
 
   <script>
     const OWNER = "amazingtalkerken-afk";
-    const REPO = "Irene";
+    const REPO = "YICHEN_Emma";
     const BRANCH = "main";
 
     const lessonListEl = document.getElementById("lessonList");
@@ -221,7 +221,6 @@
         .replace(/\b\w/g, (char) => char.toUpperCase());
     }
 
-    // Extract the highest number in the filename so Class 14 sorts above Class 9 & 10
     function extractLessonNumber(filename) {
       const matches = filename.match(/\d+/g);
       if (!matches) return -1;
@@ -256,7 +255,7 @@
           (lesson) => `
           <a class="lesson-card" href="./${encodeURIComponent(lesson.filename)}">
             <div class="lesson-info">
-              <div class="lesson-icon">💅</div>
+              <div class="lesson-icon">🎬</div>
               <div>
                 <div class="lesson-title">${lesson.title}</div>
                 <div class="lesson-file">${lesson.filename}</div>
